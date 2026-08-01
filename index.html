@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Finanzas Web</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <h1 id="header-title">GREGORI GESTIÓN Ñ</h1>
+                <div id="header-datetime" class="text-sm text-muted" style="margin-bottom:2px;"></div>
+                <div class="total-balance">
+                    <span id="header-balance">$ 45</span>
+                    <span class="chevron-down"></span>
+                </div>
+            </div>
+            <div class="top-bar-right">
+                <button class="icon-btn" id="search-btn">🔍</button>
+                <button class="icon-btn" id="settings-btn">⚙️</button>
+            </div>
+        </header>
+
+        <!-- Main Content Area -->
+        <main id="main-content">
+            
+            <!-- View: Transacciones -->
+            <section id="view-transaction" class="view active">
+                <div class="month-selector">
+                    <button class="icon-btn" id="tx-prev-month">&lt;</button>
+                    <span id="tx-month-year-title">ago 2026</span>
+                    <button class="icon-btn" id="tx-next-month">&gt;</button>
+                </div>
+                
+                <div id="transaction-list" class="transaction-list">
+                    <!-- Empty State (Image 1) -->
+                    <div class="empty-state">
+                        <div class="empty-icon-wrapper">
+                            <svg width="80" height="100" viewBox="0 0 80 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <rect x="5" y="5" width="70" height="90" rx="4" fill="white" stroke="#222" stroke-width="3"/>
+                                <path d="M75 25L55 5V25H75Z" fill="white" stroke="#222" stroke-width="3" stroke-linejoin="round"/>
+                                <rect x="15" y="30" width="12" height="12" fill="#FFD166" stroke="#222" stroke-width="2"/>
+                                <rect x="15" y="48" width="12" height="12" fill="#EF476F" stroke="#222" stroke-width="2"/>
+                                <rect x="15" y="66" width="12" height="12" fill="#06D6A0" stroke="#222" stroke-width="2"/>
+                                <rect x="15" y="84" width="12" height="12" fill="#118AB2" stroke="#222" stroke-width="2"/>
+                                <line x1="35" y1="36" x2="60" y2="36" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="35" y1="54" x2="60" y2="54" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="35" y1="72" x2="60" y2="72" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                                <line x1="35" y1="90" x2="60" y2="90" stroke="#222" stroke-width="2" stroke-linecap="round"/>
+                            </svg>
+                        </div>
+                        <h2>Sin transacción</h2>
+                        <p>Toca el botón + para agregar su primer transacción.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Calendario -->
+            <section id="view-calendar" class="view hidden">
+                <div class="month-selector">
+                    <button class="icon-btn" id="cal-prev-month">&lt;</button>
+                    <span id="calendar-month-year-title">ago 2026</span>
+                    <button class="icon-btn" id="cal-next-month">&gt;</button>
+                </div>
+                <div class="calendar-summary">
+                    <div class="summary-item">
+                        <span class="label">Ingresos</span>
+                        <span class="value income">$ 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Gastos</span>
+                        <span class="value expense">$ 0</span>
+                    </div>
+                    <div class="summary-item">
+                        <span class="label">Total</span>
+                        <span class="value total">$ 0</span>
+                    </div>
+                </div>
+                <div class="calendar-grid">
+                    <div class="weekdays">
+                        <span class="expense">Dom.</span><span>Lun.</span><span>Mar.</span><span>Mié.</span><span>Jue.</span><span>Vie.</span><span>Sáb.</span>
+                    </div>
+                    <div id="calendar-days" class="days">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Estadística -->
+            <section id="view-stats" class="view hidden">
+                <div class="month-selector">
+                    <button class="icon-btn" id="stats-prev-month">&lt;</button>
+                    <span id="stats-month-year-title">ago 2026</span>
+                    <button class="icon-btn" id="stats-next-month">&gt;</button>
+                </div>
+                
+                <div class="stats-card">
+                    <h3>Saldo</h3>
+                    <div class="flex-between mt-2">
+                        <div>
+                            <span class="text-muted text-sm">Saldo inicial</span>
+                            <div class="text-lg mt-1">$ 45</div>
+                        </div>
+                        <div>
+                            <span class="text-muted text-sm">Saldo final</span>
+                            <div class="text-lg mt-1">$ 45</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-card">
+                    <h3>Resumen</h3>
+                    <div class="summary-row mt-2">
+                        <span>Ingresos</span>
+                        <span class="income">$ 0</span>
+                    </div>
+                    <div class="summary-row mt-1">
+                        <span>Gastos</span>
+                        <span class="expense">$ 0</span>
+                    </div>
+                    <div class="divider"></div>
+                    <div class="summary-row">
+                        <span>Total</span>
+                        <span class="total">$ 0</span>
+                    </div>
+                    <button class="btn-text mt-3">Mostrar más</button>
+                </div>
+
+                <div class="stats-card">
+                    <h3>Estructura de gastos</h3>
+                    <div class="expense-chart-container mt-3">
+                        <div class="donut-chart">
+                            <div class="donut-center">
+                                <span class="text-muted text-sm">Gastos</span>
+                                <span class="text-lg">$ 0</span>
+                            </div>
+                        </div>
+                        <div class="chart-legend">
+                            <!-- Items generados por JS, ahora vacío por defecto -->
+                            <div class="legend-item"><span class="dot" style="background: #2A9D8F"></span>- <span>(0.0%)</span></div>
+                            <div class="legend-item"><span class="dot" style="background: #E76F51"></span>- <span>(0.0%)</span></div>
+                            <div class="legend-item"><span class="dot" style="background: #D4A373"></span>- <span>(0.0%)</span></div>
+                            <div class="legend-item"><span class="dot" style="background: #457B9D"></span>- <span>(0.0%)</span></div>
+                            <div class="legend-item"><span class="dot" style="background: #9D4EDD"></span>- <span>(0.0%)</span></div>
+                        </div>
+                    </div>
+                    <div class="flex-between mt-4">
+                        <span class="text-muted text-sm">Mostrar más</span>
+                        <button class="icon-btn text-muted">&gt;</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- View: Billetera -->
+            <section id="view-wallet" class="view hidden">
+                <div class="wallet-header">
+                    <span class="text-muted text-sm">Saldo de la cuenta</span>
+                    <div class="flex-center gap-2 mt-1">
+                        <span class="text-2xl font-bold" id="wallet-total-balance">$ 45</span>
+                        <button class="icon-btn text-muted" id="toggle-balance-visibility">👁️</button>
+                    </div>
+                    <div id="wallet-total-eur" class="text-sm text-muted mt-1"></div>
+                    <div id="wallet-total-usd" style="font-size:0.7rem;" class="text-muted"></div>
+                </div>
+
+                <!-- Billetera Section -->
+                <div class="section-container">
+                    <div class="section-header">
+                        <h3>BILLETERA</h3>
+                        <button class="btn-text text-sm" id="wallet-manage-count">Administrar(1)</button>
+                    </div>
+                    <div class="wallet-grid" id="wallet-grid">
+                        <!-- Generado por JS -->
+                    </div>
+                </div>
+
+                <!-- Presupuesto Section -->
+                <div class="section-container mt-4">
+                    <div class="section-header">
+                        <h3>PRESUPUESTO</h3>
+                        <button class="btn-text text-sm">Administrar</button>
+                    </div>
+                    <div id="budget-list"></div>
+                    <button class="btn-dashed w-full mt-2" id="btn-add-budget">+ Añadir presupuesto</button>
+                </div>
+
+                <!-- Cuentas por Cobrar Section -->
+                <div class="section-container mt-4">
+                    <div class="section-header">
+                        <h3>CUENTAS POR COBRAR</h3>
+                        <button class="btn-text text-sm">Administrar</button>
+                    </div>
+                    <div id="receivable-list"></div>
+                    <button class="btn-dashed w-full mt-2" id="btn-add-receivable">+ Añadir cuenta por cobrar</button>
+                </div>
+
+                <!-- Objetivos Section -->
+                <div class="section-container mt-4">
+                    <div class="section-header">
+                        <h3>OBJETIVOS</h3>
+                        <button class="btn-text text-sm">Administrar</button>
+                    </div>
+                    <div id="goal-list"></div>
+                    <button class="btn-dashed w-full mt-2" id="btn-add-goal">+ Añadir objetivo</button>
+                </div>
+
+                <!-- Deuda Section -->
+                <div class="section-container mt-4">
+                    <div class="section-header">
+                        <h3>DEUDA</h3>
+                        <button class="btn-text text-sm">Administrar</button>
+                    </div>
+                    <div id="debt-list"></div>
+                    <button class="btn-dashed w-full mt-2" id="btn-add-debt">+ Añadir deuda</button>
+                </div>
+                
+                <!-- Recurrente Section -->
+                <div class="section-container mt-4 mb-20">
+                    <div class="section-header">
+                        <h3>RECURRENTE</h3>
+                        <button class="btn-text text-sm">Administrar</button>
+                    </div>
+                    <div id="recurrent-list"></div>
+                    <button class="btn-dashed w-full mt-2" id="btn-add-recurrent">+ Añadir recurrente</button>
+                </div>
+            </section>
+        </main>
+
+        <!-- Bottom Navigation -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-target="view-transaction">
+                <div class="nav-icon">📄</div>
+                <span>Transacción</span>
+            </button>
+            <button class="nav-item" data-target="view-calendar">
+                <div class="nav-icon">📅</div>
+                <span>Calendario</span>
+            </button>
+            
+            <div class="fab-container">
+                <button class="fab" id="fab-add">+</button>
+            </div>
+
+            <button class="nav-item" data-target="view-stats">
+                <div class="nav-icon">📊</div>
+                <span>Estadística</span>
+            </button>
+            <button class="nav-item" data-target="view-wallet">
+                <div class="nav-icon">💼</div>
+                <span>Billetera</span>
+            </button>
+        </nav>
+        
+        <!-- Add Transaction Modal -->
+        <div id="add-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2>Nueva Transacción</h2>
+                    <button class="icon-btn" id="close-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="type-selector mb-4">
+                        <button class="type-btn active" data-type="expense">Gasto</button>
+                        <button class="type-btn" data-type="income">Ingreso</button>
+                        <button class="type-btn" data-type="transfer">Transferencia</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Billetera</label>
+                        <select id="wallet-select" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group hidden" id="transfer-to-group">
+                        <label>Hacia Billetera</label>
+                        <select id="wallet-to-select" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monto</label>
+                        <input type="number" id="tx-amount" class="form-control text-right text-3xl text-primary" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group" id="tx-category-group">
+                        <label>Categoría</label>
+                        <select id="tx-category" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="tx-date" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nota</label>
+                        <input type="text" id="tx-note" class="form-control" placeholder="Descripción breve (opcional)">
+                    </div>
+                    
+                    <button id="save-tx-btn" class="btn-primary w-full mt-4">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wallet Detail Modal -->
+        <div id="wallet-detail-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up" style="height: 90vh; display: flex; flex-direction: column;">
+                <div class="modal-header">
+                    <h2 id="detail-wallet-name">Wallet Name</h2>
+                    <div>
+                        <button id="btn-delete-wallet" class="icon-btn" style="color: var(--expense); margin-right: 12px;" title="Eliminar Billetera">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+                        </button>
+                        <button class="icon-btn close-detail-modal">&times;</button>
+                    </div>
+                </div>
+                <div class="modal-body">
+                    <div style="text-align: center; margin-bottom: 24px;">
+                        <span class="text-muted text-sm">Saldo Actual</span>
+                        <div class="text-2xl font-bold mt-1" id="detail-wallet-balance">$ 0.00 USD</div>
+                    </div>
+                    <div class="flex-between gap-2 mb-4">
+                        <button id="btn-adjust-balance" class="btn-dashed w-full text-center">Ajustar Saldo</button>
+                        <button id="btn-wallet-transfer" class="btn-primary w-full text-center">Transferir</button>
+                    </div>
+                    
+                    <h3 class="text-sm text-muted mb-2 font-bold">HISTORIAL DE MOVIMIENTOS</h3>
+                    <div id="detail-transaction-list" style="max-height: 250px; overflow-y: auto;">
+                        <!-- List populated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Edit Transaction Modal -->
+        <div id="edit-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2>Editar Transacción</h2>
+                    <button class="icon-btn" id="close-edit-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="type-selector mb-4">
+                        <button class="type-btn edit-type-btn active" data-type="expense">Gasto</button>
+                        <button class="type-btn edit-type-btn" data-type="income">Ingreso</button>
+                        <button class="type-btn edit-type-btn" data-type="transfer">Transferencia</button>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Billetera</label>
+                        <select id="edit-wallet-select" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group hidden" id="edit-transfer-to-group">
+                        <label>Hacia Billetera</label>
+                        <select id="edit-wallet-to-select" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monto</label>
+                        <input type="number" id="edit-tx-amount" class="form-control text-right text-3xl text-primary" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group" id="edit-tx-category-group">
+                        <label>Categoría</label>
+                        <select id="edit-tx-category" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Fecha</label>
+                        <input type="date" id="edit-tx-date" class="form-control">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Nota</label>
+                        <input type="text" id="edit-tx-note" class="form-control" placeholder="Descripción breve (opcional)">
+                    </div>
+                    
+                    <div class="flex-between gap-2 mt-4">
+                        <button id="delete-tx-btn" class="btn-dashed w-full" style="color: var(--expense); border-color: var(--expense);">Eliminar</button>
+                        <button id="update-tx-btn" class="btn-primary w-full">Actualizar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Item Modal (Budget, Goal, Debt, Recurrent) -->
+        <div id="create-item-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2 id="create-item-title">Nuevo Elemento</h2>
+                    <button class="icon-btn close-create-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label id="create-item-name-label">Nombre</label>
+                        <input type="text" id="create-item-name" class="form-control" placeholder="Ej. Viaje a la playa">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label id="create-item-amount-label">Monto Objetivo</label>
+                        <input type="number" id="create-item-amount" class="form-control text-right text-2xl text-primary" placeholder="0.00">
+                    </div>
+
+                    <div class="form-group">
+                        <label>Moneda</label>
+                        <select id="create-item-currency" class="form-control">
+                            <option value="USD">USD</option>
+                            <option value="EUR">EUR</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group hidden" id="create-item-date-group">
+                        <label>Fecha en que debo cobrarlo</label>
+                        <input type="date" id="create-item-date" class="form-control">
+                    </div>
+
+                    <div class="form-group hidden" id="create-item-day-group">
+                        <label>Día del mes (para recordatorio)</label>
+                        <input type="number" id="create-item-day" class="form-control" min="1" max="31" placeholder="Ej. 15">
+                    </div>
+                    
+                    <div class="form-group hidden" id="create-item-wallet-group">
+                        <label>Billetera para deducir</label>
+                        <select id="create-item-wallet-select" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+                    
+                    <button id="save-item-btn" class="btn-primary w-full mt-4">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Add Funds Modal (for Budget, Goal, Debt) -->
+        <div id="add-funds-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2 id="add-funds-title">Aportar</h2>
+                    <button class="icon-btn close-add-funds-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div style="text-align: center; margin-bottom: 24px;">
+                        <span class="text-muted text-sm">Faltan</span>
+                        <div class="text-2xl font-bold mt-1" id="add-funds-remaining">$ 0.00</div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Aportar desde Billetera</label>
+                        <select id="add-funds-wallet-select" class="form-control">
+                            <!-- Populated by JS -->
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Monto a aportar</label>
+                        <input type="number" id="add-funds-amount" class="form-control text-right text-2xl text-primary" placeholder="0.00">
+                    </div>
+                    <div id="add-funds-conversion-info" class="text-sm text-muted mb-2"></div>
+                    
+                    <button id="save-funds-btn" class="btn-primary w-full mt-4">Confirmar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Create Wallet Modal -->
+        <div id="create-wallet-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2>Nueva Billetera</h2>
+                    <button class="icon-btn close-create-wallet-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre</label>
+                        <input type="text" id="create-wallet-name" class="form-control" placeholder="Ej. Ahorros">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Saldo Inicial</label>
+                        <input type="number" id="create-wallet-balance" class="form-control text-right text-2xl text-primary" placeholder="0.00">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label>Moneda</label>
+                        <select id="create-wallet-currency" class="form-control">
+                            <option value="USD">USD</option>
+                            <option value="USDT">USDT</option>
+                            <option value="EUR">EUR</option>
+                            <option value="BS">BS</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Color</label>
+                        <div class="color-picker-grid mt-2">
+                            <div class="color-option selected" style="background: var(--wallet-blue);" data-color="var(--wallet-blue)"></div>
+                            <div class="color-option" style="background: var(--wallet-green);" data-color="var(--wallet-green)"></div>
+                            <div class="color-option" style="background: var(--wallet-orange);" data-color="var(--wallet-orange)"></div>
+                            <div class="color-option" style="background: var(--wallet-red);" data-color="var(--wallet-red)"></div>
+                            <div class="color-option" style="background: var(--wallet-purple);" data-color="var(--wallet-purple)"></div>
+                            <div class="color-option" style="background: #264653;" data-color="#264653"></div>
+                            <div class="color-option" style="background: #E76F51;" data-color="#E76F51"></div>
+                            <div class="color-option" style="background: #2A9D8F;" data-color="#2A9D8F"></div>
+                        </div>
+                    </div>
+                    
+                    <button id="save-wallet-btn" class="btn-primary w-full mt-4">Guardar Billetera</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Day Detail Modal (Calendar) -->
+        <div id="day-detail-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2 id="day-detail-title">Día</h2>
+                    <button class="icon-btn" id="close-day-detail-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="day-detail-body"></div>
+                    <button id="day-detail-add-recurrent-btn" class="btn-dashed w-full mt-3">+ Marcar gasto fijo este día</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Pay Recurrent Modal (choose wallet) -->
+        <div id="pay-recurrent-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2 id="pay-recurrent-title">Pagar</h2>
+                    <button class="icon-btn" id="close-pay-recurrent-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Pagar desde billetera</label>
+                        <select id="pay-recurrent-wallet-select" class="form-control"></select>
+                    </div>
+                    <div id="pay-recurrent-conversion-info" class="text-sm text-muted mb-2"></div>
+                    <button id="pay-recurrent-confirm-btn" class="btn-primary w-full mt-4">Confirmar pago</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Generic Confirm Modal -->
+        <div id="confirm-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2 id="confirm-modal-title">Confirmar</h2>
+                    <button class="icon-btn" id="close-confirm-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p id="confirm-modal-message" class="text-sm"></p>
+                    <div class="flex-between gap-2 mt-4">
+                        <button id="confirm-modal-cancel-btn" class="btn-dashed w-full">Cancelar</button>
+                        <button id="confirm-modal-accept-btn" class="btn-primary w-full" style="background: var(--expense);">Eliminar</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Rename App Modal -->
+        <div id="rename-app-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2>Cambiar nombre</h2>
+                    <button class="icon-btn" id="close-rename-app-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="form-group">
+                        <label>Nombre del gestor</label>
+                        <input type="text" id="rename-app-input" class="form-control">
+                    </div>
+                    <button id="rename-app-save-btn" class="btn-primary w-full mt-2">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Adjust Balance Modal -->
+        <div id="adjust-balance-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2>Ajustar Saldo</h2>
+                    <button class="icon-btn" id="close-adjust-balance-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted text-sm mb-2">Saldo actual: <span id="adjust-balance-current"></span></p>
+                    <div class="form-group">
+                        <label>Saldo real</label>
+                        <input type="number" id="adjust-balance-input" class="form-control text-right text-2xl text-primary" placeholder="0.00">
+                    </div>
+                    <button id="adjust-balance-save-btn" class="btn-primary w-full mt-2">Guardar</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Manage Wallets Modal -->
+        <div id="manage-wallets-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up" style="max-height: 80vh;">
+                <div class="modal-header">
+                    <h2>Administrar Billeteras</h2>
+                    <button class="icon-btn" id="close-manage-wallets-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div id="manage-wallets-list"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search Modal -->
+        <div id="search-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up" style="height: 90vh; display: flex; flex-direction: column;">
+                <div class="modal-header">
+                    <h2>Buscar transacción</h2>
+                    <button class="icon-btn" id="close-search-modal">&times;</button>
+                </div>
+                <div class="modal-body" style="display:flex; flex-direction:column; flex:1; min-height:0;">
+                    <div class="form-group">
+                        <input type="text" id="search-input" class="form-control" placeholder="Buscar por nota, categoría o billetera...">
+                    </div>
+                    <div id="search-results" style="flex:1; overflow-y:auto;"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Modal -->
+        <div id="settings-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2>Ajustes</h2>
+                    <button class="icon-btn" id="close-settings-modal">&times;</button>
+                </div>
+                <div class="modal-body">
+                    <div class="flex-between">
+                        <span>Modo oscuro</span>
+                        <label class="switch">
+                            <input type="checkbox" id="dark-mode-toggle" checked>
+                            <span class="slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="divider mt-3"></div>
+
+                    <h3 class="text-sm text-muted mt-3 mb-2 font-bold">RESPALDO DE DATOS</h3>
+                    <button id="export-backup-btn" class="btn-dashed w-full mt-2">⬇ Exportar respaldo</button>
+                    <button id="import-backup-btn" class="btn-dashed w-full mt-2">⬆ Importar respaldo</button>
+                    <input type="file" id="import-backup-input" accept="application/json" class="hidden">
+                    <p class="text-muted text-sm mt-2">Exporta un archivo con todas tus billeteras, transacciones y demás datos. Guárdalo en un lugar seguro para poder recuperarlo si pierdes la información del navegador.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Onboarding Modal (first run) -->
+        <div id="onboarding-modal" class="modal-overlay hidden">
+            <div class="modal-content slide-up">
+                <div class="modal-header">
+                    <h2>¡Bienvenido!</h2>
+                </div>
+                <div class="modal-body">
+                    <p class="text-muted text-sm mb-4">Para empezar, cuéntanos cómo quieres que se llame tu gestor de finanzas y crea tu primera billetera.</p>
+                    <div class="form-group">
+                        <label>Nombre del gestor</label>
+                        <input type="text" id="onboarding-app-name" class="form-control" value="GREGORI GESTIÓN Ñ">
+                    </div>
+                    <div class="form-group">
+                        <label>Nombre de la billetera</label>
+                        <input type="text" id="onboarding-wallet-name" class="form-control" value="Efectivo">
+                    </div>
+                    <div class="form-group">
+                        <label>Saldo inicial</label>
+                        <input type="number" id="onboarding-wallet-balance" class="form-control text-right text-2xl text-primary" placeholder="0.00">
+                    </div>
+                    <div class="form-group">
+                        <label>Moneda</label>
+                        <select id="onboarding-wallet-currency" class="form-control">
+                            <option value="USD">USD</option>
+                            <option value="USDT">USDT</option>
+                            <option value="EUR">EUR</option>
+                            <option value="BS">BS</option>
+                        </select>
+                    </div>
+                    <button id="onboarding-save-btn" class="btn-primary w-full mt-4">Comenzar</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+    
+    <!-- Scripts -->
+    <script src="js/app.js"></script>
+</body>
+</html>
